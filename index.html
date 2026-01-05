@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISHA Automation Practice – FULL</title>
+
+<link rel="stylesheet" href="cssstyle.css">
+</head>
+
+<body>
+
+<header class="app-header">
+  <div class="header-left">
+    <img src="./images/isha-logo.jpeg" class="logo-min" alt="Isha Logo">
+    <div class="title-block">
+      <h2>Isha Automation Practice</h2>
+      <span>Playwright • Selenium</span>
+    </div>
+  </div>
+
+  <div class="dark-toggle">
+    <span id="themeIcon" class="theme-icon">🌙</span>
+    <label class="switch">
+      <input type="checkbox" id="darkSwitch">
+      <span class="slider"></span>
+    </label>
+  </div>
+</header>
+
+<div class="container">
+<div class="grid">
+
+<div class="card">
+  <h3>Text Inputs – Automation Practice</h3>
+
+  <!-- First Name -->
+  <label class="field">
+    <span class="field-label">First Name</span>
+    <input type="text"
+           data-testid="input-firstname"
+           placeholder="Enter first name">
+  </label>
+
+  <!-- Last Name -->
+  <label class="field">
+    <span class="field-label">Last Name</span>
+    <input type="text"
+           data-testid="input-lastname"
+           placeholder="Enter last name">
+  </label>
+
+  <!-- Email -->
+  <label class="field">
+    <span class="field-label">Email Address</span>
+    <input type="email"
+           data-testid="input-email"
+           placeholder="Enter email address">
+  </label>
+
+  <!-- Password -->
+  <label class="field">
+    <span class="field-label">Password</span>
+    <input type="password"
+           data-testid="input-password"
+           placeholder="Enter password">
+  </label>
+
+  <!-- Read Only -->
+  <label class="field">
+    <span class="field-label">Read Only Field</span>
+    <input type="text"
+           value="Read Only Value"
+           readonly
+           data-testid="readonly-input">
+  </label>
+
+  <!-- Disabled -->
+  <label class="field">
+    <span class="field-label">Disabled Field</span>
+    <input type="text"
+           value="Disabled Value"
+           disabled
+           data-testid="disabled-input">
+  </label>
+
+  <!-- Max Length -->
+  <label class="field">
+    <span class="field-label">Max Length (10 chars)</span>
+    <input type="text"
+           maxlength="10"
+           data-testid="maxlength-input"
+           placeholder="Max 10 characters">
+  </label>
+
+</div>
+
+<div class="card">
+  <h3>Text Inputs – Validation</h3>
+
+  <input type="text"
+         id="username"
+         data-testid="input-username"
+         placeholder="Username">
+
+  <span class="error hidden" id="usernameError">
+    Username is required
+  </span>
+
+  <input type="password"
+         id="password"
+         data-testid="input-password"
+         placeholder="Password">
+
+  <span class="error hidden" id="passwordError">
+    Password is required
+  </span>
+
+  <button id="validateInputs">Validate</button>
+</div>
+
+<div class="card">
+  <h3>Form Submission</h3>
+
+  <form id="automationForm">
+    <input type="text"
+           id="formName"
+           data-testid="form-name"
+           placeholder="Name">
+
+    <input type="email"
+           id="formEmail"
+           data-testid="form-email"
+           placeholder="Email">
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="formResult" class="hidden"></p>
+</div>
+
+
+<div class="card">
+  <h3>Dynamic Inputs (Add / Remove)</h3>
+
+  <div id="dynamicContainer"></div>
+
+  <button id="addFieldBtn">➕ Add Field</button>
+</div>
+
+<div class="card">
+  <h3>Auto-Generated Inputs</h3>
+
+  <input type="number"
+         id="inputCount"
+         placeholder="How many inputs?">
+
+  <button id="generateInputs">Generate</button>
+
+  <div id="autoInputContainer"></div>
+</div>
+
+<div class="card"><h3>Date Picker</h3><input type="date"></div>
+
+<div class="card">
+<h3>Radio Buttons</h3>
+<label class="inline">
+  <input type="radio" name="r">
+  <span>One</span>
+</label>
+<div class="inline"><input type="radio" name="r"> Two</div>
+</div>
+
+<div class="card">
+<h3>Checkboxes</h3>
+<div class="inline"><input type="checkbox"> A</div>
+<div class="inline"><input type="checkbox"> B</div>
+</div>
+
+<div class="card">
+<h3>Dropdown</h3>
+<select>
+  <option>Select</option>
+  <option>One</option>
+  <option>Two</option>
+</select>
+</div>
+
+<div class="card">
+<h3>Multi Select</h3>
+<div class="multi-select">
+  <div class="multi-display" id="multiDisplay">
+    <div id="multiTags" class="multi-tags"></div>
+  </div>
+  <div id="multiOptions" class="multi-options">
+    <div class="multi-close" id="closeMulti">✖ Close</div>
+    <div data-skill="Java">Java</div>
+    <div data-skill="Playwright">Playwright</div>
+    <div data-skill="Selenium">Selenium</div>
+  </div>
+</div>
+</div>
+
+<div class="card autosuggest-card">
+<h3>Auto Suggest</h3>
+<input id="country">
+<div id="suggestions" class="suggestions"></div>
+</div>
+
+<div class="card">
+<h3>Show / Hide</h3>
+<input id="displayedText">
+<button id="toggleTextbox">Toggle</button>
+</div>
+
+<div class="card">
+<h3>Alerts</h3>
+<button id="nativeAlert">Native Alert</button>
+<button id="nativeConfirm">Native Confirm</button>
+<button id="nativePrompt">Native Prompt</button>
+<hr>
+<button id="modernAlert">Modern Alert</button>
+<button id="modernConfirm">Modern Confirm</button>
+</div>
+
+<div class="card">
+<h3>Web Table</h3>
+<table>
+<tr><th>Course</th><th>Price</th></tr>
+<tr><td>Playwright</td><td>400</td></tr>
+<tr><td>Selenium</td><td>300</td></tr>
+</table>
+</div>
+
+<div class="card"><h3>Shadow DOM</h3><shadow-login></shadow-login></div>
+
+<div class="card">
+<h3>Shadow DOM + iFrame</h3>
+<iframe srcdoc="
+<shadow-login></shadow-login>
+<script>
+class ShadowLogin extends HTMLElement{
+constructor(){
+super();
+const s=this.attachShadow({mode:'open'});
+s.innerHTML='<button onclick=&quot;parent.postMessage(1,`*`)&quot;>Iframe Shadow</button>';
+}}
+customElements.define('shadow-login',ShadowLogin);
+</script>
+"></iframe>
+</div>
+
+</div>
+</div>
+
+<!-- Toasts -->
+<div id="toastTop" class="toast-top"></div>
+<div id="toastCenter" class="toast-center"></div>
+
+<!-- Modal -->
+<div id="modalBackdrop" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <h4 id="modalTitle"></h4>
+      <span class="modal-close" id="modalClose">✖</span>
+    </div>
+    <div id="modalMessage"></div>
+    <div class="modal-footer">
+      <button id="modalCancel">Close</button>
+      <button id="modalOk">OK</button>
+    </div>
+  </div>
+</div>
+
+<script src="jsapp.js"></script>
+</body>
+</html>
